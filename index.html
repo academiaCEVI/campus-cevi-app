@@ -343,6 +343,10 @@
           <div class="nav-dot" style="background:#3d86c6;"></div>
           <span id="nav-aptis_oct-label">APTIS Octubre 2026</span>
         </div>
+        <div class="nav-item nav-subitem" id="nav-aptis_feb" onclick="showAlumnos('aptis_feb')">
+          <div class="nav-dot" style="background:#2a6fb0;"></div>
+          <span id="nav-aptis_feb-label">APTIS Febrero 2027</span>
+        </div>
       </div>
       <div class="nav-item" id="nav-maestros" onclick="showAlumnos('maestros')" style="display:none;">
         <div class="nav-dot" style="background:#7c3aed;"></div>
@@ -581,7 +585,7 @@
           <div class="card card-body" style="display:flex;flex-direction:column;gap:12px;">
             <div class="field"><label>Bloque</label>
               <select id="r-bloque" onchange="onReciboBloqueChange()">
-                <option value="primaria">Primaria</option><option value="secundaria">Secundaria</option><option value="aptis_oct">APTIS Octubre 2026</option>
+                <option value="primaria">Primaria</option><option value="secundaria">Secundaria</option><option value="aptis_oct">APTIS Octubre 2026</option><option value="aptis_feb">APTIS Febrero 2027</option>
               </select>
             </div>
             <div class="field" id="r-nivel-wrap" style="display:none;"><label>Nivel</label><select id="r-nivel" onchange="onReciboFiltroChange()"></select></div>
@@ -640,7 +644,7 @@
             <div class="section-sep">Filtros</div>
             <div class="field"><label>Bloque</label>
               <select id="env-bloque" onchange="filtrarEnvios()">
-                <option value="">Todos</option><option value="primaria">Primaria 2028</option><option value="secundaria">Secundaria 2027</option><option value="aptis">APTIS Verano 2026</option><option value="aptis_oct">APTIS Octubre 2026</option><option value="maestros">Maestros 2026</option><option value="peon">Peón especialista</option>
+                <option value="">Todos</option><option value="primaria">Primaria 2028</option><option value="secundaria">Secundaria 2027</option><option value="aptis">APTIS Verano 2026</option><option value="aptis_oct">APTIS Octubre 2026</option><option value="aptis_feb">APTIS Febrero 2027</option><option value="maestros">Maestros 2026</option><option value="peon">Peón especialista</option>
               </select>
             </div>
             <div class="field"><label>Preparador / Curso</label><select id="env-preparador" onchange="filtrarEnvios()"><option value="">Todos</option></select></div>
@@ -1258,7 +1262,7 @@
 </div>
 
 <script>
-console.log('[CEVI] index.html build: ocultar-aptis-verano v12 — ' + new Date().toISOString());
+console.log('[CEVI] index.html build: aptis-febrero v1 — ' + new Date().toISOString());
 // ═══════════════════════════════════════════════════
 // CONFIGURACIÓN
 // ═══════════════════════════════════════════════════
@@ -1275,6 +1279,7 @@ const CONFIG = {
     secundaria:  { id: '1PmH2t_8kG4KpzqFEJjRHRanh9HKAbXsnMl9oJphwGII', nombre: 'Secundaria 2027',   color: '#c0392b', tipo: 'secundaria',  gid: 0 },
     aptis:       { id: '1QDMDpVb-gQaux4Ig_T7r5rMIUoi5thaNxvI4I-Ly8OA', nombre: 'APTIS Verano 2026', color: '#1a5f9a', tipo: 'aptis',       gid: 0, finalizado: true }, // curso terminado — oculto del dashboard y del menú
     aptis_oct:   { id: '1hC_dfuHJdd0bhNDO7wx1P_705m8T_t1FRLLSjEZINS8', nombre: 'APTIS Octubre 2026', color: '#09426d', tipo: 'aptis',       gid: 0 },
+    aptis_feb:   { id: '1-aWNdmZxXK3e9RakD_HF5iPdTxjiOgl9MkHh_xkXAIk', nombre: 'APTIS Febrero 2027', color: '#2a6fb0', tipo: 'aptis',       gid: 0 },
     maestros:    { id: '1-xfYYXpqRnJ-n-NB1JHZXbrvUexmFP-bYR8W_rJuG-8', nombre: 'Maestros 2026',    color: '#7c3aed', tipo: 'maestros',   gid: 0 },
     peon:        { id: '1gsBpJHE65euWUNuTTv8V-DFysPsIOeNMuOuGsd0dFgU', nombre: 'Peón especialista', color: '#0f766e', tipo: 'peon',       gid: 0 },
     historico:   { id: '1LmIB37eVT5P_l9XgYuRfqL_PKfkqRI3owniiF84CGlU', nombre: 'Histórico',         color: '#27ae60', tipo: 'historico',   gid: 0 },
@@ -1288,6 +1293,7 @@ const CONFIG = {
     secundaria: ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Especialidad','Preparador','Horario','Fecha_Matricula','Observaciones','Reserva_Importe','Reserva_Fecha','Cuota1_Importe','Cuota1_Fecha','Cuota2_Importe','Cuota2_Fecha','Cuota3_Importe','Cuota3_Fecha','Cuota4_Importe','Cuota4_Fecha','Cuota5_Importe','Cuota5_Fecha','Cuota6_Importe','Cuota6_Fecha','Cuota7_Importe','Cuota7_Fecha','Cuota8_Importe','Cuota8_Fecha','Cuota9_Importe','Cuota9_Fecha','Cuota10_Importe','Cuota10_Fecha','Necesita_Envio','Recibo_Reserva','Recibo_Mes1','Recibo_Mes2','Recibo_Mes3','Recibo_Mes4','Recibo_Mes5','Recibo_Mes6','Recibo_Mes7','Recibo_Mes8','Recibo_Mes9','Recibo_Mes10'],
     aptis:      ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Nivel','Curso','Horario','Fecha_Matricula','Observaciones','Reserva_Importe','Reserva_Fecha','Curso_Importe','Curso_Fecha','Necesita_Envio','Recibo_Reserva','Recibo_Curso'],
     aptis_oct:  ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Nivel','Curso','Horario','Fecha_Matricula','Observaciones','Reserva_Importe','Reserva_Fecha','Curso_Importe','Curso_Fecha','Necesita_Envio','Recibo_Reserva','Recibo_Curso'],
+    aptis_feb:  ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Nivel','Curso','Horario','Fecha_Matricula','Observaciones','Reserva_Importe','Reserva_Fecha','Curso_Importe','Curso_Fecha','Necesita_Envio','Recibo_Reserva','Recibo_Curso'],
     maestros:   ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Especialidad','Preparador','Horario','Fecha_Matricula','Observaciones','Ultimo pago_Importe','Ultimo pago_Fecha'],
     peon:       ['DNI','Nombre','Apellidos','Teléfono','Email','Dirección','Horario','Fecha_Matricula','Observaciones','Materiales','Reserva_Importe','Reserva_Fecha','Cuota1_Importe','Cuota1_Fecha','Cuota2_Importe','Cuota2_Fecha','Cuota3_Importe','Cuota3_Fecha','Cuota4_Importe','Cuota4_Fecha','Cuota5_Importe','Cuota5_Fecha','Cuota6_Importe','Cuota6_Fecha','Cuota7_Importe','Cuota7_Fecha','Cuota8_Importe','Cuota8_Fecha','Cuota9_Importe','Cuota9_Fecha','Cuota10_Importe','Cuota10_Fecha','Cuota11_Importe','Cuota11_Fecha','Cuota12_Importe','Cuota12_Fecha','Necesita_Envio','Recibo_Reserva','Recibo_Mes1','Recibo_Mes2','Recibo_Mes3','Recibo_Mes4','Recibo_Mes5','Recibo_Mes6','Recibo_Mes7','Recibo_Mes8','Recibo_Mes9','Recibo_Mes10','Recibo_Mes11','Recibo_Mes12'],
   },
@@ -2186,6 +2192,7 @@ function iniciarApp() {
   document.getElementById('nav-secundaria-label').textContent = CONFIG.SHEETS.secundaria.nombre;
   document.getElementById('nav-aptis-label').textContent = CONFIG.SHEETS.aptis.nombre;
   document.getElementById('nav-aptis_oct-label').textContent = CONFIG.SHEETS.aptis_oct.nombre;
+  document.getElementById('nav-aptis_feb-label').textContent = CONFIG.SHEETS.aptis_feb.nombre;
   document.getElementById('nav-maestros-label').textContent = CONFIG.SHEETS.maestros.nombre;
   cargarDashboard();
 }
@@ -2446,7 +2453,7 @@ function tipoPorBloque(nombreBloque) {
   const low = n.toLowerCase();
   if (low.includes('primaria'))    return 'primaria';
   if (low.includes('secundaria'))  return 'secundaria';
-  if (low.includes('aptis'))       return low.includes('octubre') ? 'aptis_oct' : 'aptis';
+  if (low.includes('aptis'))       return low.includes('febrero') ? 'aptis_feb' : low.includes('octubre') ? 'aptis_oct' : 'aptis';
   if (low.includes('maestro'))     return 'maestros';
   if (low.includes('especialista')) return 'peon';
   return '';
@@ -2531,10 +2538,18 @@ function calcularEstado(pagos, obj) {
 async function cargarDashboard() {
   document.getElementById('dash-fecha').textContent = new Date().toLocaleDateString('es-ES', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
   try {
-    for (const tipo of ['primaria','secundaria','aptis_oct','peon']) {
+    for (const tipo of ['primaria','secundaria','aptis_oct','aptis_feb','peon']) {
       const sheet = CONFIG.SHEETS[tipo];
-      const rows = await sheetsGet(sheet.id, 'A:BZ');
-      STATE.alumnos[tipo] = parsearAlumnos(rows, tipo);
+      try {
+        const rows = await sheetsGet(sheet.id, 'A:BZ');
+        STATE.alumnos[tipo] = parsearAlumnos(rows, tipo);
+      } catch (eBloque) {
+        // Una hoja sin acceso (p. ej. convocatoria recién creada y aún no compartida)
+        // no debe impedir cargar el resto del dashboard.
+        STATE.alumnos[tipo] = STATE.alumnos[tipo] || [];
+        console.warn('[CEVI] No se pudo cargar ' + sheet.nombre + ': ' + eBloque.message);
+        showToast('No se pudo cargar ' + sheet.nombre + ' (revisa que la hoja esté compartida contigo)', 'error');
+      }
     }
     STATE.recibosVencidos = await cargarRecibosVencidos();
     STATE._bajasHistorico = await cargarBajasHistorico();
@@ -2642,7 +2657,7 @@ function abrirDashLista(tipo) {
 }
 
 function renderDashboard() {
-  const todos = [...(STATE.alumnos.primaria||[]), ...(STATE.alumnos.secundaria||[]), ...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
+  const todos = [...(STATE.alumnos.primaria||[]), ...(STATE.alumnos.secundaria||[]), ...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.aptis_feb||[]), ...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
   const recVenc = STATE.recibosVencidos || [];
   const importePendiente = recVenc.reduce((s,r)=>s+parseFloat(r['Importe']||0),0);
   // Nuevas matrículas de los últimos 7 días (según Fecha_Matricula)
@@ -2684,9 +2699,9 @@ function renderDashboard() {
 
   const bloques = document.getElementById('dash-bloques');
   (function(){
-    const order=['primaria','secundaria','aptis_oct','peon'];
-    const labels={primaria:'Primaria',secundaria:'Secundaria',aptis:'APTIS Verano',aptis_oct:'APTIS Octubre',peon:'Peón especialista'};
-    const cols={primaria:'#09426d',secundaria:'#2f7cc0',aptis:'#5fa8d8',aptis_oct:'#3d86c6',peon:'#8fc4e8'};
+    const order=['primaria','secundaria','aptis_oct','aptis_feb','peon'];
+    const labels={primaria:'Primaria',secundaria:'Secundaria',aptis:'APTIS Verano',aptis_oct:'APTIS Octubre',aptis_feb:'APTIS Febrero',peon:'Peón especialista'};
+    const cols={primaria:'#09426d',secundaria:'#2f7cc0',aptis:'#5fa8d8',aptis_oct:'#3d86c6',aptis_feb:'#1f5f96',peon:'#8fc4e8'};
     const cnt={}; let total=0;
     order.forEach(t=>{ const n=(STATE.alumnos[t]||[]).length; cnt[t]=n; total+=n; });
     let acc=0; const segs=[];
@@ -2703,7 +2718,7 @@ function renderDashboard() {
   const diasES = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const hoyDia = diasES[new Date().getDay()].toLowerCase();
   document.getElementById('dash-hoy-dia').textContent = hoyDia.charAt(0).toUpperCase() + hoyDia.slice(1);
-  const todosAlumnos = [...(STATE.alumnos.primaria||[]), ...(STATE.alumnos.secundaria||[]), ...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
+  const todosAlumnos = [...(STATE.alumnos.primaria||[]), ...(STATE.alumnos.secundaria||[]), ...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.aptis_feb||[]), ...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
   const alumnosHoy = todosAlumnos.filter(a => (a['Horario']||'').toLowerCase().includes(hoyDia));
   // Badges — declarar ANTES de usarlos
   const badgeHoy = document.getElementById('dash-hoy-badge');
@@ -2720,7 +2735,7 @@ function renderDashboard() {
     listHoy.innerHTML = '<table><thead><tr><th>Alumno</th><th>Bloque</th><th>Preparador</th><th>Horario</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>' +
       recVencHoy.map(r => {
         const bc = (r['Bloque']||'').includes('Primaria')?'badge-pri':(r['Bloque']||'').includes('Secundaria')?'badge-sec':'badge-apt';
-        const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]),...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
+        const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.aptis_feb||[]),...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
         const alumno = todosA.find(a=>a['DNI']===r['DNI'].trim() && a._tipo===tipoPorBloque(r['Bloque'])) || todosA.find(a=>a['DNI']===r['DNI'].trim());
         const prep = alumno?(alumno['Preparador']||alumno['Curso']||'—'):'—';
         const hor = alumno?(alumno['Horario']||'—'):'—';
@@ -2747,7 +2762,7 @@ function renderDashboard() {
     recVenc.slice(0,20).map(r => {
       const bloque = r['Bloque']||'';
       const badgeCls = bloque.includes('Primaria')?'badge-pri':bloque.includes('Secundaria')?'badge-sec':'badge-apt';
-      const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]),...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
+      const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.aptis_feb||[]),...(STATE.alumnos.maestros||[]), ...(STATE.alumnos.peon||[])];
       const alumno = todosA.find(a=>a['DNI']===r['DNI'].trim() && a._tipo===tipoPorBloque(r['Bloque'])) || todosA.find(a=>a['DNI']===r['DNI'].trim());
       const prep = alumno?(alumno['Preparador']||alumno['Curso']||'—'):'—';
       const hor = alumno?(alumno['Horario']||'—'):'—';
@@ -3399,7 +3414,7 @@ function cobrarDesdePopup(idxFiltrado) {
   if (!r) { showToast('No se encontró el recibo', 'error'); return; }
   const tipo = tipoPorBloque(r['Bloque']);
   // Localizar la ficha del alumno en memoria para que confirmarCobro pueda escribir sus columnas
-  const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]),...(STATE.alumnos.maestros||[]),...(STATE.alumnos.peon||[])];
+  const todosA = [...(STATE.alumnos.primaria||[]),...(STATE.alumnos.secundaria||[]),...(STATE.alumnos.aptis||[]), ...(STATE.alumnos.aptis_oct||[]), ...(STATE.alumnos.aptis_feb||[]),...(STATE.alumnos.maestros||[]),...(STATE.alumnos.peon||[])];
   const alumno = todosA.find(a => a['DNI'] === (r['DNI']||'').trim() && a._tipo === tipo) || todosA.find(a => a['DNI'] === (r['DNI']||'').trim());
   if (!alumno) { showToast('No localicé la ficha del alumno de este recibo', 'error'); return; }
   STATE.selectedAlumno = alumno;
@@ -4022,7 +4037,7 @@ function _nombreMes(clave) {
 // ═══════════════════════════════════════════════════
 // RESUMEN MENSUAL (menú lateral): activos, bajas y cobros del mes por preparación / especialidad / preparador
 // ═══════════════════════════════════════════════════
-const RM_TIPOS = ['primaria', 'secundaria', 'aptis_oct', 'peon'];
+const RM_TIPOS = ['primaria', 'secundaria', 'aptis_oct', 'aptis_feb', 'peon'];
 
 function _espDe(a, tipo) {
   if (esAptis(tipo)) return a['Nivel'] || '';
@@ -4376,7 +4391,7 @@ async function abrirDarDeAlta(rowIdx) {
   if (!confirm(`¿Dar de alta a ${nombre.trim()} en ${curso}?`)) return;
   let bloqueDestino = 'primaria';
   if (curso.toLowerCase().includes('secund')) bloqueDestino = 'secundaria';
-  else if (curso.toLowerCase().includes('aptis')) bloqueDestino = curso.toLowerCase().includes('octubre') ? 'aptis_oct' : 'aptis';
+  else if (curso.toLowerCase().includes('aptis')) bloqueDestino = curso.toLowerCase().includes('febrero') ? 'aptis_feb' : curso.toLowerCase().includes('octubre') ? 'aptis_oct' : 'aptis';
   const sheet = CONFIG.SHEETS[bloqueDestino];
   const cols = CONFIG.COLUMNAS[bloqueDestino];
   const fila = cols.map(c => {
@@ -4818,7 +4833,7 @@ async function _imprimirGrupo() {
 // ═══════════════════════════════════════════════════
 let envResultados = [];
 
-const BLOQUES_ENVIO = ['primaria','secundaria','aptis','aptis_oct','maestros','peon'];
+const BLOQUES_ENVIO = ['primaria','secundaria','aptis','aptis_oct','aptis_feb','maestros','peon'];
 
 // Motivo por el que un alumno entra en el listado de envíos (para comprobarlo de un vistazo).
 function motivoEnvioTemario(a) {
